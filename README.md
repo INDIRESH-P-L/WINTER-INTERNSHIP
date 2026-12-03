@@ -1,23 +1,52 @@
-# Student & Auth Backend API
+# Winter Internship Project (Day 1 – Day 8)
 
-A Node.js + Express + MongoDB backend featuring user registration and authentication with `bcrypt`, JWT stored in `HttpOnly` cookies, protected routes, role-based access control (RBAC), and AI endpoint rate limiting.
+> **Note:** This repository was built iteratively by updating and extending the same core files from **Day 1 through Day 8**, rather than creating separate folders for each day.
 
-## Features
+---
 
-- **User Registration & Password Hashing**: Registers new users and hashes passwords with `bcrypt` before saving to MongoDB.
-- **Login & JWT HttpOnly Cookies**: Verifies credentials with `bcrypt.compare`, signs a JWT, and stores it in an `HttpOnly` cookie (`token`).
-- **Protected Routes & User Identification**: Middleware verifies the JWT cookie and attaches the logged-in user (excluding password) to `req.user`.
-- **Role-Based Access Control (RBAC)**: Restricts routes by user role (e.g., `admin` vs `user`).
-- **Logout**: Clears the `HttpOnly` JWT cookie.
-- **AI Rate Limiting**: Limits repeated requests to AI endpoints using `express-rate-limit`.
+## What Was Built (Day 1 – Day 8 Summary)
+
+1. **Frontend Fundamentals & React (`frontend/`)**
+   - HTML & CSS practice pages (`d1.html`, `D2.html`, `INDEX.HTML`, `resume.html`, `style.css`).
+   - React entry and component files (`main.jsx`, `app.jsx`) styled with Tailwind CSS (`@tailwindcss/vite`, `tailwindcss`).
+
+2. **Node.js & Express Server Setup (`backend/`)**
+   - Express 5 application setup with `helmet`, `cors`, `cookie-parser`, `dotenv`, and custom request logging (`middleware/logger.js`).
+   - Entry points and practice scripts (`server.js`, `student_management.js`, `index.js`).
+
+3. **MongoDB & Mongoose CRUD (`models/`, `backend/`)**
+   - MongoDB connection helper (`backend/config/db.js`).
+   - Mongoose schemas for `Student` (`models/Student.js`) and `User` (`models/User.js`).
+   - REST CRUD routes for students (`backend/studentRoute.js`) and users (`backend/userRoute.js`).
+
+4. **File Uploads & Integrations (`backend/`)**
+   - Image upload validation and memory storage with `multer` (`middleware/upload.js`).
+   - Config files for Cloudinary (`config/cloudinary.js`) and Gemini (`config/gemini.js`).
+
+5. **Authentication, `HttpOnly` JWT Cookies & RBAC (`backend/`)**
+   - Password hashing and comparison with `bcrypt` (`bcrypt-domain.js`, `controllers/authController.js`).
+   - JWT generation stored inside an `HttpOnly` cookie (`utils/generateToken.js`, `jwt-demo.js`).
+   - Protected routes that verify the cookie JWT and identify the logged-in user on `req.user` (`middleware/authMiddleware.js`).
+   - Role-based access control (`middleware/checkrole.js`) restricting admin-only endpoints.
+   - Auth endpoints for register, login, current user (`/me`), admin check, and logout (`routes/authRoutes.js`).
+
+6. **AI Rate Limiting (`backend/`)**
+   - Rate limiter middleware (`middleware/ailimmiter.js`) using `express-rate-limit` (20 requests per 15 minutes per IP).
+
+---
 
 ## Folder Structure
 
 ```text
 .
+├── frontend/
+│   ├── d1.html, D2.html, INDEX.HTML, resume.html
+│   ├── style.css
+│   ├── app.jsx, main.jsx
+│   └── package.json
 ├── models/
 │   ├── Student.js                     # Student Mongoose schema
-│   └── User.js                        # User schema (name, email, hashed password, role)
+│   └── User.js                        # User schema (name, email, bcrypt password, role)
 └── backend/
     ├── config/
     │   ├── cloudinary.js              # Cloudinary configuration
@@ -35,14 +64,19 @@ A Node.js + Express + MongoDB backend featuring user registration and authentica
     │   └── authRoutes.js              # /api/auth/* routes
     ├── utils/
     │   └── generateToken.js           # Sign JWT & set HttpOnly cookie
-    ├── .env                           # Environment variables
+    ├── .env                           # Environment variables (excluded from Git)
+    ├── bcrypt-domain.js               # bcrypt hashing & comparison demo
+    ├── jwt-demo.js                    # JWT signing demo
     ├── package.json
     ├── server.js                      # Express app entry point
     ├── studentRoute.js                # /students CRUD routes
+    ├── student_management.js          # Standalone student management server
     └── userRoute.js                   # /users protected & admin-only routes
 ```
 
-## Authentication Flow
+---
+
+## Authentication & RBAC Flow
 
 ```mermaid
 flowchart TD
@@ -77,9 +111,11 @@ flowchart TD
     ClearCookie --> LogoutOK["Return 200 Logged out"]
 ```
 
+---
+
 ## Setup & Installation
 
-1. **Install dependencies**:
+1. **Install backend dependencies**:
    ```bash
    cd backend
    npm install
@@ -100,6 +136,8 @@ flowchart TD
    # Development (watch mode)
    npm run dev
    ```
+
+---
 
 ## API Endpoints
 
